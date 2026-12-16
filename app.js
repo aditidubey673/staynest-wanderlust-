@@ -3,6 +3,9 @@ const app = express();
 const mongoose = require('mongoose');
 const Listing = require('./models/listing');
 const path = require('path');
+const methodOverride=require('method-override')
+
+app.use(methodOverride('_method'));
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -67,3 +70,22 @@ app.post('/listings', async(req,res)=>{
     await newlisting.save();
     res.redirect('listings');
 });
+
+app.get('/listings/:id/edit', async(req,res)=>{
+    const listingId = req.params.id;
+    const listing = await Listing.findById(listingId);
+    res.render('listings/edit.ejs',{listing});
+});
+
+app.put('/listings/:id',async(req,res)=>{
+    let { id }  = req.params;
+    await Listing.findByIdAndUpdate(id,{...req.body.listing});
+    res.redirect(`/listings/${id}`);
+});
+
+app.delete('/listings/:id',async(req,res)=>{
+    let{id}=req.params;
+    let deletedListing=await Listing.findByIdAndDelete(id);
+    console.log(deletedListing);
+    res.redirect('/listings');
+})
