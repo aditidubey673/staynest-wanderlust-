@@ -1,35 +1,58 @@
 
-<% layout("/layouts/boilerplate")%>
+<% layout("/layouts/boilerplate") %>
+
 <body>
-    <h3>Edit Listing</h3>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
 
-    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
+            <h3>Edit Listing</h3>
 
-        <input type="text" name="listing[title]"
-        placeholder="Title" value="<%= listing.title %>" required>
-        <br><br>
+            <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
 
-        <textarea name="listing[description]"
-        placeholder="Description" required><%= listing.description %></textarea>
-        <br><br>
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" name="listing[title]"
+                    class="form-control"
+                    value="<%= listing.title %>" required>
+                </div>
 
-        <input name="listing[image]" placeholder="Enter URL"
-        type="text" value="<%= listing.image.url %>">
-        <br><br>
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="listing[description]"
+                    class="form-control" required><%= listing.description %></textarea>
+                </div>
 
-        <input type="number" name="listing[price]"
-        placeholder="Price" required value="<%= listing.price %>">
-        <br><br>
+                <div class="mb-3">
+                    <label class="form-label">Image URL</label>
+                    <input name="listing[image][url]"
+                    class="form-control"
+                    type="text" value="<%= listing.image.url %>">
+                </div>
 
-        <input type="text" name="listing[location]"
-        placeholder="Location" required value="<%= listing.location %>">
-        <br><br>
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    <input type="number" name="listing[price]"
+                    class="form-control"
+                    value="<%= listing.price %>" required>
+                </div>
 
-        <input type="text" name="listing[country]"
-        placeholder="Country" required value="<%= listing.country %>">
-        <br><br>
+                <div class="mb-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" name="listing[location]"
+                    class="form-control"
+                    value="<%= listing.location %>" required>
+                </div>
 
-        <button>Submit</button>
-    </form>
+                <div class="mb-3">
+                    <label class="form-label">Country</label>
+                    <input type="text" name="listing[country]"
+                    class="form-control"
+                    value="<%= listing.country %>" required>
+                </div>
+
+                <button class="btn btn-dark add-btn">Update Listing</button>
+
+            </form>
+        </div>
+    </div>
 </body>
-
