@@ -7,26 +7,39 @@
 
             <h3>Edit Listing</h3>
 
-            <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
+            <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate
+              class="needs-validation">
 
                 <div class="mb-3">
                     <label class="form-label">Title</label>
                     <input type="text" name="listing[title]"
                     class="form-control"
                     value="<%= listing.title %>" required>
+                     <div class="valid-feedback">title looks good</div>
+                <div class="invalid-feedback">
+                    Please enter a title.
+                </div>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Description</label>
                     <textarea name="listing[description]"
                     class="form-control" required><%= listing.description %></textarea>
+                     <div class="valid-feedback">description looks good</div>
+                <div class="invalid-feedback">
+                    Please enter a description.
+                </div>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Image URL</label>
                     <input name="listing[image][url]"
                     class="form-control"
-                    type="text" value="<%= listing.image.url %>">
+                    type="text" required value="<%= listing.image.url %>">
+                     <div class="valid-feedback">imagelooks good</div>
+                <div class="invalid-feedback">
+                    Image should be there.
+                </div>
                 </div>
 
                 <div class="mb-3">
@@ -34,6 +47,11 @@
                     <input type="number" name="listing[price]"
                     class="form-control"
                     value="<%= listing.price %>" required>
+                     
+
+                <div class="invalid-feedback">
+                    Please enter price.
+                </div>
                 </div>
 
                 <div class="mb-3">
@@ -41,6 +59,10 @@
                     <input type="text" name="listing[location]"
                     class="form-control"
                     value="<%= listing.location %>" required>
+                    
+                <div class="invalid-feedback">
+                    location should not be empty.
+                </div>
                 </div>
 
                 <div class="mb-3">
@@ -48,6 +70,10 @@
                     <input type="text" name="listing[country]"
                     class="form-control"
                     value="<%= listing.country %>" required>
+                     
+                <div class="invalid-feedback">
+                    country should not be emptiy
+                </div>
                 </div>
 
                 <button class="btn btn-dark add-btn">Update Listing</button>
@@ -56,3 +82,4 @@
         </div>
     </div>
 </body>
+
