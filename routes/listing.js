@@ -21,7 +21,7 @@ router.get('/', wrapAsync(async (req, res) => {
     res.render('listings/index.ejs', { listings });
 }));
 
-//Index Route
+//Creat Route
 router.post('/',
     validateListing,
     wrapAsync(async (req, res) => {
@@ -30,11 +30,12 @@ router.post('/',
         }
         let newlisting = new Listing(req.body.listing);
         await newlisting.save();
+        req.flash("success","new listing created!");
         res.redirect('/listings');
     })
 );
 
-// Create Route (Create)
+// New Route 
 router.get('/new', (req, res) => {
     res.render('./listings/new.ejs');
 });
@@ -43,13 +44,23 @@ router.get('/new', (req, res) => {
 router.get('/:id',wrapAsync( async (req, res) => {
     const listingId = req.params.id;
     const listing = await Listing.findById(listingId).populate("reviews");
+    if(!listing){
+        req.flash("error","Listing you requested does not exist!");
+        res.redirect('/listings');
+    }
     res.render('./listings/show.ejs', { listing });
 }));
+
+
 
 // Edit Route
 router.get('/:id/edit',wrapAsync( async(req,res)=>{
     const listingId = req.params.id;
     const listing = await Listing.findById(listingId);
+     if(!listing){
+        req.flash("error","Listing you requested does not exist!");
+        res.redirect('/listings');
+    }
     res.render('listings/edit.ejs',{listing});
 }));
 
@@ -60,6 +71,7 @@ router.put('/:id',wrapAsync(async(req,res)=>{
     }
     let { id }  = req.params;
     await Listing.findByIdAndUpdate(id,{...req.body.listing});
+    req.flash("success","listing Updated!");
     res.redirect(`/listings/${id}`);
 }));
 
@@ -68,6 +80,7 @@ router.delete('/:id',wrapAsync(async(req,res)=>{
     let{id}=req.params;
     let deletedListing=await Listing.findByIdAndDelete(id);
     console.log(deletedListing);
+    req.flash("success","listing deleted");
     res.redirect('/listings');
 }));
 
